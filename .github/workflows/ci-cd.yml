@@ -1,0 +1,54 @@
+# Name displayed in the GitHub Actions tab
+name: CI/CD Pipeline
+
+# Run on every push to main, or manually via the Actions tab
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Variables available to all jobs in the workflow
+env:
+  NODE_VERSION: '20'
+  SITE_TITLE: 'My Portfolio'
+
+# Permissions needed for GitHub Pages deployment later
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Prevent overlapping deployments
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+  # Define the jobs that make up the pipeline
+jobs:
+  test:
+    name: Run Tests
+    # Use a cloud-hosted Ubuntu machine
+    runs-on: ubuntu-latest
+    steps:
+      # Pull your repository code onto the runner
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Install the correct Node.js version with npm caching
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      # Install exact dependency versions from package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # Run the Jest test suite with CI-specific env vars
+      - name: Run tests
+        run: npm test
+        env:
+          APP_ENV: ci
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}

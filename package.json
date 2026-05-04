@@ -1,0 +1,23 @@
+{
+  "name": "cicd-portfolio",
+  "version": "1.0.0",
+  "description": "A portfolio site with a CI/CD pipeline",
+  "homepage": "https://github.com/Diptanil-x-42/cicd-portfolio#readme",
+  "bugs": {
+    "url": "https://github.com/Diptanil-x-42/cicd-portfolio/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Diptanil-x-42/cicd-portfolio.git"
+  },
+  "license": "MIT",
+  "author": "",
+  "type": "yes",
+  "main": "src/utils.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0"
+  }
+}
