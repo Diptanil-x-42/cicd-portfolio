@@ -52,3 +52,35 @@ jobs:
         env:
           APP_ENV: ci
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
+  
+    # Build job - packages site files for deployment
+  build:
+    name: Build Site
+    runs-on: ubuntu-latest
+    needs: test  # Only runs if the test job succeeds
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Prepare the GitHub Pages environment
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      # Package the src folder as a deployable artifact
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './src'        
+
+    # Deploy job - publishes the site to GitHub Pages
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build  # Only runs after the build job succeeds
+    environment:
+      name: github-pages  # Links to the GitHub Pages environment
+      url: ${{ steps.deployment.outputs.page_url }}  # Captures the live URL
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment  # Referenced by the url output above
+        uses: actions/deploy-pages@v5        
