@@ -13,7 +13,7 @@ function slugify(text) {
         throw new Error('Input must be a string');
     }
     return text
-        .toLowerCase()
+        .toUpperCase()
         .trim()
         .replace(/[^a-z0-9\s-]/g, '')
         .replace(/\s+/g, '-')
