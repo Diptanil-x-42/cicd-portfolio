@@ -1,0 +1,31 @@
+name: PR Checks
+
+# Trigger on pull requests targeting the main branch
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      # Get the PR's code
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Set up the Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Install exact dependency versions
+      - name: Install dependencies
+        run: npm ci
+
+      # Run the test suite
+      - name: Run tests
+        run: npm test
